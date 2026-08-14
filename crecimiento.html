@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Viaje hacia la Madurez</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#fdf8f5;
+    color:#5b4a4a;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* PORTADA */
+
+.hero{
+    height:100vh;
+    background:linear-gradient(180deg,#fde6ea,#fdf8f5);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero h1{
+    font-size:4rem;
+    color:#b87b8a;
+}
+
+.hero p{
+    margin-top:15px;
+    font-size:1.3rem;
+}
+
+.boton{
+    display:inline-block;
+    margin-top:30px;
+    background:#d8a7b1;
+    color:white;
+    padding:15px 30px;
+    text-decoration:none;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.boton:hover{
+    background:#c58f9a;
+}
+
+/* CAMINO */
+
+.camino{
+    width:100%;
+    padding:80px 0;
+    position:relative;
+}
+
+.linea{
+    position:absolute;
+    left:50%;
+    top:0;
+    width:8px;
+    height:100%;
+    background:#e9c8cf;
+    transform:translateX(-50%);
+}
+
+.estacion{
+    width:80%;
+    margin:80px auto;
+    display:flex;
+    align-items:center;
+    position:relative;
+}
+
+.estacion:nth-child(even){
+    flex-direction:row-reverse;
+}
+
+.tarjeta{
+    width:40%;
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.punto{
+    width:40px;
+    height:40px;
+    background:#d8a7b1;
+    border-radius:50%;
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    border:5px solid white;
+}
+
+.tarjeta h2{
+    color:#b87b8a;
+    margin-bottom:15px;
+}
+
+.tarjeta ul{
+    margin-left:20px;
+}
+
+/* REFLEXIÓN */
+
+.reflexion{
+    text-align:center;
+    padding:80px 20px;
+    background:#fff7f8;
+}
+
+button{
+    border:none;
+    background:#d8a7b1;
+    color:white;
+    padding:15px 30px;
+    border-radius:30px;
+    cursor:pointer;
+    font-size:1rem;
+}
+
+button:hover{
+    background:#c58f9a;
+}
+
+#mensaje{
+    margin-top:25px;
+    font-size:1.2rem;
+    color:#8d6b63;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+}
+
+/* FLOR */
+
+.flor{
+    text-align:center;
+    padding:90px 20px;
+}
+
+.petalos{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    margin-top:30px;
+}
+
+.petalo{
+    width:180px;
+    height:180px;
+    background:#fde6ea;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.petalo:hover{
+    transform:scale(1.08);
+    background:#f8d1d9;
+}
+
+/* ESPEJO */
+
+.espejo{
+    padding:100px 20px;
+    text-align:center;
+    background:#fff7f8;
+}
+
+.marco{
+    width:300px;
+    height:420px;
+    margin:auto;
+    border:10px solid #d8a7b1;
+    border-radius:150px 150px 30px 30px;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+    box-shadow:0 0 20px rgba(0,0,0,.08);
+}
+
+.marco p{
+    font-size:1.4rem;
+    color:#b87b8a;
+    font-weight:bold;
+}
+
+/* FINAL */
+
+.final{
+    min-height:80vh;
+    background:linear-gradient(#f5dbe2,#fdf8f5);
+    text-align:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    padding:20px;
+}
+
+.final h2{
+    font-size:3rem;
+    color:#b87b8a;
+}
+
+#conclusion{
+    display:none;
+    margin-top:25px;
+    max-width:800px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+footer{
+    background:#f3d8df;
+    text-align:center;
+    padding:20px;
+}
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:2.5rem;
+    }
+
+    .linea{
+        left:30px;
+    }
+
+    .estacion{
+        width:90%;
+        padding-left:60px;
+    }
+
+    .tarjeta{
+        width:100%;
+    }
+
+    .punto{
+        left:30px;
+    }
+
+    .estacion:nth-child(even){
+        flex-direction:row;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PORTADA -->
+
+<section class="hero">
+
+<div>
+
+<h1>🌱 Mi Viaje hacia la Madurez</h1>
+
+<p>
+Cada persona recorre un camino único para convertirse
+en la mejor versión de sí misma.
+</p>
+
+<a href="#camino" class="boton">Comenzar el viaje</a>
+
+</div>
+
+</section>
+
+<!-- CAMINO -->
+
+<section id="camino" class="camino">
+
+<div class="linea"></div>
+
+<div class="estacion">
+<div class="tarjeta">
+<h2>💪 Estación 1: Crecimiento Físico</h2>
+<p>
+El cuerpo cambia y se fortalece. Aprendemos a cuidarnos,
+a valorar nuestra salud y a desarrollar nuestras capacidades.
+</p>
+</div>
+<div class="punto"></div>
+</div>
+
+<div class="estacion">
+<div class="tarjeta">
+<h2>📚 Estación 2: Crecimiento Intelectual</h2>
+<p>
+El aprendizaje nos ayuda a comprender el mundo,
+resolver problemas y descubrir nuestros talentos.
+</p>
+</div>
+<div class="punto"></div>
+</div>
+
+<div class="estacion">
+<div class="tarjeta">
+<h2>✨ Estación 3: Crecimiento Espiritual</h2>
+<p>
+Mantener una relación con Dios fortalece el corazón
+y ayuda a tomar decisiones con amor y sabiduría.
+</p>
+</div>
+<div class="punto"></div>
+</div>
+
+</section>
+
+<!-- REFLEXIÓN -->
+
+<section class="reflexion">
+
+<h2>🤔 Momento de Reflexión</h2>
+
+<br>
+
+<button onclick="mostrarReflexion()">
+Jesús, ¿qué harías tú en mi lugar?
+</button>
+
+<p id="mensaje"></p>
+
+</section>
+
+<!-- FLOR -->
+
+<section class="flor">
+
+<h2>🌸 La Verdadera Madurez</h2>
+
+<div class="petalos">
+
+<div class="petalo">
+<strong>❤️ Amor</strong>
+</div>
+
+<div class="petalo">
+<strong>🕊 Paz</strong>
+</div>
+
+<div class="petalo">
+<strong>🙏 Fe</strong>
+</div>
+
+<div class="petalo">
+<strong>⚖ Justicia</strong>
+</div>
+
+<div class="petalo">
+<strong>⭐ Responsabilidad</strong>
+</div>
+
+</div>
+
+</section>
+
+<!-- ESPEJO INTERACTIVO -->
+
+<section class="espejo">
+
+<h2>🪞 Descubrir quién soy</h2>
+
+<br><br>
+
+<div class="marco">
+
+<p id="mensajeEspejo">
+"No eres una copia.<br>
+Eres una creación única."
+</p>
+
+</div>
+
+<br><br>
+
+<h3 style="color:#b87b8a;">🌱 Desafío Final</h3>
+
+<br>
+
+<p>
+Según el texto, ¿qué camino te acerca más a la verdadera madurez?
+</p>
+
+<div style="margin-top:25px; display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+
+<button onclick="respuestaIncorrecta()">
+📋 Ser una copia de los demás
+</button>
+
+<button onclick="respuestaCorrecta()">
+✨ Ser la persona única que Dios creó
+</button>
+
+</div>
+
+<div id="resultadoEspejo"
+style="margin-top:25px; max-width:700px; margin-left:auto; margin-right:auto; font-weight:bold;">
+</div>
+
+<div id="premio"
+style="display:none; font-size:3rem; margin-top:20px;">
+🏆🌸
+</div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+<h2>⭐ Final del Recorrido</h2>
+
+<p style="margin-top:15px;">
+"Llegar a ser santo es llegar a ser plenamente tú mismo."
+</p>
+
+<button style="margin-top:25px;" onclick="mostrarConclusion()">
+Lo que aprendí del viaje
+</button>
+
+<div id="conclusion">
+
+<p>
+El crecimiento y la maduración no se limitan al desarrollo físico.
+También implican crecer en conocimientos, valores y espiritualidad.
+Cada persona tiene un camino único, y la verdadera madurez consiste
+en conservar lo mejor de la juventud mientras se fortalece la fe,
+la responsabilidad y el amor hacia los demás.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+Formación Religiosa • 5° Año • El Crecimiento y la Maduración
+
+</footer>
+
+<script>
+
+function mostrarReflexion(){
+
+document.getElementById("mensaje").innerHTML =
+"Buscar al Señor, guardar su Palabra y responderle con la propia vida fortalece el corazón de los jóvenes y les ayuda a encontrar su camino.";
+
+}
+
+function mostrarConclusion(){
+
+var texto = document.getElementById("conclusion");
+
+if(texto.style.display === "block"){
+    texto.style.display = "none";
+}
+else{
+    texto.style.display = "block";
+}
+
+}
+
+function respuestaCorrecta(){
+
+document.getElementById("resultadoEspejo").innerHTML =
+"✅ ¡Excelente elección! El texto enseña que cada persona tiene un camino único. Madurar no significa copiar a otros, sino descubrir quién eres realmente y desarrollar los dones que Dios puso en ti.";
+
+document.getElementById("premio").style.display = "block";
+
+}
+
+function respuestaIncorrecta(){
+
+document.getElementById("resultadoEspejo").innerHTML =
+"❌ Intenta nuevamente. El texto explica que copiar a otros puede alejarnos del camino único que Dios tiene para cada persona.";
+
+document.getElementById("premio").style.display = "none";
+
+}
+
+</script>
+
+</body>
+</html>}
